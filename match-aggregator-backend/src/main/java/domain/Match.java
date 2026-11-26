@@ -74,7 +74,7 @@ public class Match {
     )
     private Set<Tag> tags = new HashSet<>();
 
-    // ---- Getters / Setters ----
+    // ---- Геттеры / Сеттеры ----
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public String getExternalCode() { return externalCode; }

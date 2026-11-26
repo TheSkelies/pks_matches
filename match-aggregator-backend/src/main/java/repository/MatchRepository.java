@@ -14,8 +14,7 @@ public interface MatchRepository extends JpaRepository<Match, UUID>, JpaSpecific
     @EntityGraph(attributePaths = {"tournament", "tags"})
     List<Match> findAll(); 
 
-    // ДОБАВЛЯЕМ ЭТОТ МЕТОД:
-    // Он говорит Hibernate: "Когда ищешь один матч по ID, сразу подгрузи турнир и теги"
+
     @Override
     @EntityGraph(attributePaths = {"tournament", "tags"})
     Optional<Match> findById(UUID id);

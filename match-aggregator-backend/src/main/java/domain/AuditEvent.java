@@ -31,7 +31,7 @@ public class AuditEvent {
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
-    // ---- Getters / Setters ----
+    // ---- Геттеры / Сеттеры ----
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public UserAccount getUser() { return user; }

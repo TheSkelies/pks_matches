@@ -16,8 +16,6 @@ public class MatchSpecifications {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
 
-            // ХАК: Заставляем Hibernate подгрузить турнир и теги (JOIN FETCH)
-            // Но делаем это только для основного запроса, а не для COUNT запроса пагинации
             if (query.getResultType() != Long.class && query.getResultType() != long.class) {
                 root.fetch("tournament", JoinType.LEFT);
                 root.fetch("tags", JoinType.LEFT);

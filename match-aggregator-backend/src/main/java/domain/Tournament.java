@@ -31,7 +31,7 @@ public class Tournament {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt = Instant.now();
 
-    // ---- Getters / Setters ----
+    // ---- Геттеры / Сеттеры ----
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public String getName() { return name; }

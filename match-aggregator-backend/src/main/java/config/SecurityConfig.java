@@ -49,17 +49,17 @@ public class SecurityConfig {
                         // Админка - только для админа
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                        // Чтение данных - разрешено всем, кто вошел в систему (GET)
-                        .requestMatchers(HttpMethod.GET, "/api/items/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/references/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/analytics/**").authenticated()
-
                         // Изменение данных - только для редакторов и админов (POST, PUT, DELETE)
                         .requestMatchers(HttpMethod.POST, "/api/items/**").hasAnyRole("EDITOR", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/items/**").hasAnyRole("EDITOR", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/items/**").hasAnyRole("EDITOR", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/references/**").hasAnyRole("EDITOR", "ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/references/**").hasAnyRole("EDITOR", "ADMIN")
+
+                        // Чтение данных - разрешено всем, кто вошел в систему (GET)
+                        .requestMatchers(HttpMethod.GET, "/api/items/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/references/**").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/analytics/**").authenticated()
 
                         // Всё остальное - только авторизованным
                         .anyRequest().authenticated()
@@ -82,7 +82,6 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        // Разрешаем запросы с любых локальных портов (для разработки)
         config.setAllowedOriginPatterns(Arrays.asList("*")); 
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(Arrays.asList("*"));
